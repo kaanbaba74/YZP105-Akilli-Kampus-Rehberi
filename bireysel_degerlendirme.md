@@ -22,13 +22,13 @@ Sonucun kesin, tutarlı ve açıklanabilir olması gerektiğinde: kapalı bağla
 Harita verisi tek ve güncel bir kaynaktan alınır; rota dil modeline bırakılmadan BFS ile hesaplanır; üretilen rota bağlantı listesiyle doğrulanır; eksik bilgide soru sorulur; bilinmeyen yer için "bilmiyorum" denir; düşük güvenli tanımalar insana gönderilir.
 
 ## 7. Kişisel veriler nasıl korunur?
-Yalnızca gerekli veri toplanır; açık rıza ve aydınlatma metni sunulur (KVKK); kamera görüntülerinde yüzler bulanıklaştırılır veya görüntü saklanmaz; konum ve sohbet kayıtları anonimleştirilir, kısa süre tutulur ve şifrelenir; erişim yetkiyle sınırlanır; kullanıcı silme talep edebilir.
+Yalnızca gerekli veri toplanır; açık rıza ve aydınlatma metni sunulur (KVKK); kamera görüntülerinde yüzler bulanıklaştırılır veya görüntü saklanmaz; konum ve sohbet kayıtları anonimleştirilir, kısa süre tutulur ve şifrelenir; veriler iletilirken TLS ile korunur; erişim yetkiyle sınırlanır; kullanıcı silme talep edebilir.
 
 ## 8. Deneylerde karşılaşılan en önemli hata
 En önemli hata, verilen model sonuçlarındaki **örnek 2**'dir: Laboratuvar tabelası %84 güvenle Kütüphane sanılmış ve %80 eşiğini geçtiği için insan denetiminden kaçmıştır. Prompt testlerinde yanlış rota görülmedi; en zayıf davranış, Prompt 1'in konumu bilmeden kullanıcının girişte olduğunu varsaymasıdır.
 
 ## 9. Hangi durumlarda insan kontrolü gerekir?
-Güven skoru %80'in altındaysa; yüksek güvenli tahmin harita veya konum bilgisiyle çelişiyorsa; hedefe açık yol yoksa; kapalılık bilgisi çelişkiliyse; haritada olmayan yer soruluyorsa; acil, güvenlik veya erişilebilirlik ihtiyacı varsa. Ayrıca otomatik kabul edilen tahminlerden rastgele örnekler denetlenmelidir, çünkü örnek 2 gibi hatalar eşiği geçebilir.
+Güven skoru %80'in altındaysa; yüksek güvenli tahmin harita veya konum bilgisiyle çelişiyorsa; hedefe açık yol yoksa; kapalılık bilgisi çelişkiliyse; tadilat veya bakım nedeniyle harita güncel değilse; haritada olmayan yer soruluyorsa; acil, güvenlik veya erişilebilirlik ihtiyacı varsa. Ayrıca otomatik kabul edilen tahminlerden rastgele örnekler denetlenmelidir, çünkü örnek 2 gibi hatalar eşiği geçebilir.
 
 ## 10. Asistan gerçek kampüste kullanıma hazır mı?
 **Hayır.** Tabela modelinin doğruluğu 6 örnekte yalnızca %50, K sınıfı Precision değeri %33,3'tür ve bir yanlış tahmin yüksek güvenle kabul edilmiştir. Rota ve prompt testleri başarılı olsa da çok az sayıda, küçük bir haritada ve birer kez yapılmıştır. Daha büyük ve çeşitli bir veri setiyle eğitim ve test, güven kalibrasyonu, güncel kapalılık verisi, tekrarlı testler ve gerçek kullanıcılarla insan denetimli bir pilot çalışma gerekir.

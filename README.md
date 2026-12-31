@@ -4,12 +4,14 @@
 Kampüste yol gösteren, yön tabelalarını tanıyan ve soruları cevaplayan bir yapay zekâ asistanının karar verme süreçlerini incelemek, model sonuçlarını değerlendirmek, prompt geliştirmek ve güvenilirliği test etmek.
 
 ## Öğrenci grubu
-**Çift** (öğrenci numarasının son rakamı çift)
+**Çift** (öğrenci numarasının son rakamı: 8)
 - Hedef: **Kütüphane (K)**
 - Kapalı bağlantı: **D – K**
 
 ## Kullanılan yapay zekâ aracı
 Claude (Claude Code). Prompt testleri, her prompt için ayrı ve temiz bağlamla açılan Claude alt ajanlarında yapılmıştır (ayrıntı: `prompt_deneyleri.md`).
+
+Metin kontrolü ve düzenleme desteği için Gemini de kullanılmıştır.
 
 ## Dosyalar
 | Dosya | İçerik |

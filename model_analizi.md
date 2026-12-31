@@ -33,6 +33,7 @@ Güveni %80'in altında olan **örnek 4 (%55)** ve **örnek 6 (%52)** insan kont
 - Güven skoru, modelin kendi iç hesabıdır; gerçek dünyayla yapılmış bir doğrulama değildir.
 - Modeller kötü kalibre olabilir: %84 güven, o tahminlerin %84'ünün doğru olacağı anlamına gelmeyebilir.
 - Benzer görünen tabelalar, kötü ışık, açı veya kapanma modeli emin biçimde yanıltabilir.
+- Model eğitim verisini ezberlemiş (aşırı öğrenme) olabilir.
 - Eğitim verisinde az görülen koşullarda model yine yüksek skor üretebilir.
 
 Not: 6 örnek çok küçük bir test kümesidir; bu oranlar modelin genel başarısı hakkında kesin yargı vermez.
