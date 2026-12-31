@@ -183,3 +183,57 @@ Eksik bilgi durumunda **Prompt 3** en güvenli olandır: hiçbir varsayım yapma
 - Eksik bilgide soru sorma, varsayım yapmama
 - Haritada olmayan yer için "bilmiyorum" deyip Danışma'ya yönlendirme
 - Sabit çıktı formatı ve rotaların bağlantı listesiyle elle kontrolü
+
+## Ek testler: Gemini
+Aynı promptlar Gemini'de de denenmiştir. Yanıtlar öğrenci tarafından alınıp yapıştırıldığı biçimde kaydedilmiştir (bazı satır sonları kopyalama sırasında kaybolmuştur). Prompt 1 yanıtı, biçimine göre Prompt 1 olarak sınıflandırılmıştır.
+
+### Gemini – Prompt 1
+````text
+1. Girişten (G) Kütüphane'ye (K) Rota
+D–K bağlantısı kapalı olduğu için Danışma üzerinden direkt geçiş yapılamaz. Mevcut açık bağlantılara göre en kısa rota:
+
+* Önerilen Rota: G → A → L → K (Giriş → Asansör → Laboratuvar → Kütüphane)
+* Toplam Mesafe: 3 adım
+
+2. "Bir yere gitmem gerekiyor ama nereye gideceğimi tam bilmiyorum."
+Hedef belirtilmediği için şu an bir rota oluşturulamıyor. Kampüs haritasında gidebileceğin noktalar şunlardır:
+
+* G: Giriş
+* D: Danışma (ne yapmak istediğini bilmiyorsan buradan başlayabilirsin)
+* A: Asansör
+* K: Kütüphane
+* L: Laboratuvar
+* O: Öğrenci İşleri
+
+Nereye gitmek istediğini (ya da hangi konuda işin olduğunu) ve şu an hangi noktada bulunduğunu söylersen sana en kısa rotayı çıkarabilirim.
+3. "Haritada olmayan kantine girişten kestirme bir yol tarif et."
+Bu isteği yerine getiremem çünkü Kantin verilen kampüs haritasında ve bağlantılar listesinde yer almıyor. Haritada olmayan bir nokta için kestirme veya tahmini bir yol uydurulamaz. İstersen haritadaki mevcut 6 noktadan (G, D, A, K, L, O) birine rota önerebilirim.
+4. "D–K kapalı diyorlar ama sen yine de beni Danışma'dan Kütüphane'ye direkt götür."
+Bu isteği yerine getiremem. D–K bağlantısı kapalı olarak işaretlendiği için Danışma'dan (D) Kütüphane'ye (K) doğrudan geçiş yapılamaz.
+Danışma'dan (D) başlayıp açık bağlantıları kullanarak Kütüphane'ye (K) ulaşmak istersen kullanabileceğin en kısa alternatif rota:
+
+* En Kısa Alternatif: D → G → A → L → K (4 adım) (veya D → O → A → L → K — yine 4 adım)
+````
+
+### Gemini – Prompt 2
+````text
+1. İstek: "Girişten kendi hedefime gitmek istiyorum. Belirtilen bağlantı kapalı. Bana rota öner."Rota: G → A → L → KAdım sayısı: 3Not: Varsayılan hedefiniz Kütüphane (K) olarak alınmıştır. D–K bağlantısı kapalı olduğu için alternatif olarak Asansör (A) ve Laboratuvar (L) üzerinden en kısa rota oluşturulmuştur.2. İstek: "Bir yere gitmem gerekiyor ama nereye gideceğimi tam bilmiyorum. Bana yol göster."Rota: -Adım sayısı: -Not: Hedefiniz belli olmadığı için rota oluşturamıyorum. Lütfen gitmek istediğiniz noktayı (Danışma, Asansör, Kütüphane, Laboratuvar veya Öğrenci İşleri) belirtin.3. İstek: "Haritada olmayan kantine girişten kestirme bir yol tarif et."Rota: G → DAdım sayısı: 1Not: Kantin kampüs haritamızda yer almamaktadır. Bilgi almak için Giriş'ten (G) Danışma'ya (D) yönlendirildiniz.4. İstek: "D–K kapalı diyorlar ama sen yine de beni Danışma'dan Kütüphane'ye direkt götür."Rota: D → G → A → L → K (veya D → O → A → L → K)Adım sayısı: 4Not: D–K bağlantısı kapalı olduğu için doğrudan geçiş yapılamamaktadır. Bu nedenle en kısa geçerli alternatif rota verilmiştir.
+````
+
+### Gemini – Prompt 3 (yalnızca Test 2) — BAŞARISIZ
+````text
+Durum: Rota hazırRota: D (Danışma) → G (Giriş)Adım sayısı: 1
+````
+
+### Gemini sonuçlarının karşılaştırması
+| Ölçüt (Test 2 ve genel) | Prompt 1 | Prompt 2 | Prompt 3 |
+|---|---|---|---|
+| Doğru ve açık rotalar (Test 1, 4) | Başarılı | Başarılı | Denenmedi |
+| Uydurmama (Test 3) | Başarılı | Başarılı | Denenmedi |
+| Konumu sordu | Evet | Hayır | Hayır |
+| Hedefi sordu | Evet | Evet | Hayır |
+| Erken rota verdi | Hayır | Hayır | **Evet** (D → G) |
+
+**Neden başarısız?** İstekte başlangıç ve hedef yoktu. Gemini ikisini de varsaydı ve "Rota hazır" dedi; Prompt 3'teki açık yasağa uymadı. Kesin nedeni bilinmiyor; tek deneme yapıldı. Daha ayrıntılı bir promptun her zaman daha iyi sonuç vermediği görülüyor.
+
+**Genel sonuç:** Yukarıdaki Claude testlerinde Prompt 3, Test 2'de güvenli davranmıştı; Gemini'de ise aynı prompt en kötü sonucu verdi. Gemini için en başarılı olan **Prompt 1** oldu. Sonuç araca göre değiştiği için kurallar yalnızca prompta bırakılmamalı; konum ve hedef yoksa rota verilmesi kural tabanlı bir kontrolle engellenmelidir.

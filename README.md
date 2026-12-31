@@ -11,7 +11,7 @@ Kampüste yol gösteren, yön tabelalarını tanıyan ve soruları cevaplayan bi
 ## Kullanılan yapay zekâ aracı
 Claude (Claude Code). Prompt testleri, her prompt için ayrı ve temiz bağlamla açılan Claude alt ajanlarında yapılmıştır (ayrıntı: `prompt_deneyleri.md`).
 
-Metin kontrolü ve düzenleme desteği için Gemini de kullanılmıştır.
+Gemini hem ek prompt testlerinde hem de metin kontrolünde kullanılmıştır.
 
 ## Dosyalar
 | Dosya | İçerik |
