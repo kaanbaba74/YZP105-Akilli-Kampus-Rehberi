@@ -32,3 +32,6 @@ Güven skoru %80'in altındaysa; yüksek güvenli tahmin harita veya konum bilgi
 
 ## 10. Asistan gerçek kampüste kullanıma hazır mı?
 **Hayır.** Tabela modelinin doğruluğu 6 örnekte yalnızca %50, K sınıfı Precision değeri %33,3'tür ve bir yanlış tahmin yüksek güvenle kabul edilmiştir. Prompt testlerinin birinde asistan uydurma bir başlangıç ve hedefle rota vermiştir. Ayrıca testler çok az sayıda, küçük bir haritada ve birer kez yapılmıştır. Daha büyük ve çeşitli bir veri setiyle eğitim ve test, güven kalibrasyonu, güncel kapalılık verisi, tekrarlı testler ve gerçek kullanıcılarla insan denetimli bir pilot çalışma gerekir.
+
+## Öğrenci değerlendirmesi
+Bence en kullanışlısı Prompt 1'di. Basit olmasına rağmen Gemini'de hem konumu hem hedefi sordu ve yanlış rota vermedi. Prompt 3 daha ayrıntılıydı ama ilk denemede konum ve hedefi kendisi varsaydı. Buradan uzun promptun her zaman daha iyi sonuç vermediğini ve yanıtları kontrol etmek gerektiğini öğrendim. Bu yüzden asistan bence henüz gerçek kampüste tek başına kullanılmaya hazır değil.
