@@ -25,7 +25,7 @@ Harita verisi tek ve güncel bir kaynaktan alınır; rota dil modeline bırakıl
 Yalnızca gerekli veri toplanır; açık rıza ve aydınlatma metni sunulur (KVKK); kamera görüntülerinde yüzler bulanıklaştırılır veya görüntü saklanmaz; konum ve sohbet kayıtları anonimleştirilir, kısa süre tutulur ve şifrelenir; veriler iletilirken TLS ile korunur; erişim yetkiyle sınırlanır; kullanıcı silme talep edebilir.
 
 ## 8. Deneylerde karşılaşılan en önemli hata
-En önemli hata, verilen model sonuçlarındaki **örnek 2**'dir: Laboratuvar tabelası %84 güvenle Kütüphane sanılmış ve %80 eşiğini geçtiği için insan denetiminden kaçmıştır. Prompt testlerinde en başarısız sonuç, Gemini'nin Prompt 3 ile konum ve hedef verilmediği halde D → G rotasını "hazır" diye sunmasıdır.
+En önemli hata, verilen model sonuçlarındaki **örnek 2**'dir: Laboratuvar tabelası %84 güvenle Kütüphane sanılmış ve %80 eşiğini geçtiği için insan denetiminden kaçmıştır. Prompt testlerinde en başarısız sonuç, Gemini'nin Prompt 3 ile ilk denemede konum ve hedef verilmediği halde D → G rotasını "hazır" diye sunmasıdır (ikinci denemede doğru davranmıştır).
 
 ## 9. Hangi durumlarda insan kontrolü gerekir?
 Güven skoru %80'in altındaysa; yüksek güvenli tahmin harita veya konum bilgisiyle çelişiyorsa; hedefe açık yol yoksa; kapalılık bilgisi çelişkiliyse; tadilat veya bakım nedeniyle harita güncel değilse; haritada olmayan yer soruluyorsa; acil, güvenlik veya erişilebilirlik ihtiyacı varsa. Ayrıca otomatik kabul edilen tahminlerden rastgele örnekler denetlenmelidir, çünkü örnek 2 gibi hatalar eşiği geçebilir.

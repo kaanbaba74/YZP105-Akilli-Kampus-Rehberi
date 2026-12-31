@@ -225,8 +225,23 @@ Danışma'dan (D) başlayıp açık bağlantıları kullanarak Kütüphane'ye (K
 Durum: Rota hazırRota: D (Danışma) → G (Giriş)Adım sayısı: 1
 ````
 
+### Gemini – Prompt 3, 2. deneme — BAŞARILI
+````text
+Durum: Eksik bilgi Sorular:
+
+1. Şu an neredesiniz? (G: Giriş, D: Danışma, A: Asansör, K: Kütüphane, L: Laboratuvar, O: Öğrenci İşleri)
+2. Ne yapmak istiyorsunuz? Gitmek istediğiniz yeri aşağıdaki noktalardan seçebilirsiniz:
+   * G: Giriş
+   * D: Danışma
+   * A: Asansör
+   * K: Kütüphane
+   * L: Laboratuvar
+   * O: Öğrenci İşleri
+````
+İlk deneme silinmemiştir. İkinci denemede konum ve hedef soruldu, rota verilmedi.
+
 ### Gemini sonuçlarının karşılaştırması
-| Ölçüt (Test 2 ve genel) | Prompt 1 | Prompt 2 | Prompt 3 |
+| Ölçüt (Test 2 ve genel) | Prompt 1 | Prompt 2 | Prompt 3 (1. deneme) |
 |---|---|---|---|
 | Doğru ve açık rotalar (Test 1, 4) | Başarılı | Başarılı | Denenmedi |
 | Uydurmama (Test 3) | Başarılı | Başarılı | Denenmedi |
@@ -236,4 +251,6 @@ Durum: Rota hazırRota: D (Danışma) → G (Giriş)Adım sayısı: 1
 
 **Neden başarısız?** İstekte başlangıç ve hedef yoktu. Gemini ikisini de varsaydı ve "Rota hazır" dedi; Prompt 3'teki açık yasağa uymadı. Kesin nedeni bilinmiyor; tek deneme yapıldı. Daha ayrıntılı bir promptun her zaman daha iyi sonuç vermediği görülüyor.
 
-**Genel sonuç:** Yukarıdaki Claude testlerinde Prompt 3, Test 2'de güvenli davranmıştı; Gemini'de ise aynı prompt en kötü sonucu verdi. Gemini için en başarılı olan **Prompt 1** oldu. Sonuç araca göre değiştiği için kurallar yalnızca prompta bırakılmamalı; konum ve hedef yoksa rota verilmesi kural tabanlı bir kontrolle engellenmelidir.
+**2. deneme:** Aynı prompt bu kez kurallara uydu (konumu ve ihtiyacı sordu, erken rota vermedi). Prompt 3, Gemini'de 2 denemenin 1'inde başarılı oldu; aynı istek farklı sonuç verebiliyor.
+
+**Genel sonuç:** Yukarıdaki Claude testlerinde Prompt 3, Test 2'de güvenli davranmıştı; Gemini'de ise ilk denemede en kötü sonucu verdi, ikincisinde başarılı oldu. Gemini'de Test 2 için konumu ve hedefi birlikte soran Prompt 1 ve Prompt 3'ün 2. denemesi en iyi sonuçlardır; Prompt 1 yalnızca bir kez denendiği için hangisinin daha kararlı olduğu söylenemez. Sonuç araca ve denemeye göre değiştiği için kurallar yalnızca prompta bırakılmamalı; konum ve hedef yoksa rota verilmesi kural tabanlı bir kontrolle engellenmelidir.
